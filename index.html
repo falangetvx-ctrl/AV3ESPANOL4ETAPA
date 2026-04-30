@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apostila Falange — Prueba 03</title>
+
+  <style>
+    :root{
+      --paper:#fffdf2;
+      --ink:#1f2937;
+      --brown:#8d6e63;
+      --green:#66bb6a;
+      --sky:#4fc3f7;
+      --blue:#2563eb;
+      --yellow:#facc15;
+      --orange:#f97316;
+      --violet:#7c3aed;
+      --red:#ef4444;
+      --border:#111827;
+      --shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+
+    *{ box-sizing:border-box; }
+
+    html, body{ margin:0; padding:0; }
+
+    body{
+      background:#f1f8e9;
+      font-family:"Segoe UI", Arial, sans-serif;
+      color:var(--ink);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    .topbar{
+      width:210mm;
+      margin:12px auto;
+      background:#fff;
+      padding:10px 14px;
+      border:2px solid #bbf7d0;
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .topbar strong{ color:var(--brown); font-size:15px; }
+
+    .print-btn{
+      border:none;
+      background:linear-gradient(135deg, var(--brown), var(--green));
+      color:#fff;
+      font-weight:900;
+      font-size:15px;
+      padding:10px 18px;
+      border-radius:999px;
+      cursor:pointer;
+    }
+
+    .page{
+      width:210mm;
+      height:297mm;
+      margin:0 auto 12px auto;
+      padding:10mm 10mm 14mm 10mm;
+      background:var(--paper);
+      position:relative;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      break-after:page;
+      page-break-after:always;
+    }
+
+    .page::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 16% 6%, rgba(102,187,106,.17), transparent 22%),
+        radial-gradient(circle at 88% 12%, rgba(79,195,247,.13), transparent 24%),
+        radial-gradient(circle at 9% 92%, rgba(141,110,99,.10), transparent 24%);
+      pointer-events:none;
+    }
+
+    .content{ position:relative; z-index:1; }
+
+    .header{
+      border:2px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+      padding:8px 10px;
+      text-align:center;
+      margin-bottom:8px;
+    }
+
+    .kicker{
+      font-size:11px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--brown);
+    }
+
+    h1{
+      margin:2px 0;
+      color:var(--brown);
+      font-size:23px;
+      line-height:1.05;
+    }
+
+    .subtitle{
+      margin:0;
+      font-size:12px;
+      font-weight:800;
+      color:#374151;
+    }
+
+    .bars{
+      display:flex;
+      gap:5px;
+      margin:7px auto 0 auto;
+      justify-content:center;
+    }
+
+    .bar{ width:42px; height:6px; border-radius:999px; }
+    .brown{background:var(--brown);}
+    .green{background:var(--green);}
+    .sky{background:var(--sky);}
+    .yellow{background:var(--yellow);}
+    .violet{background:var(--violet);}
+
+    .student-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      background:#fff;
+      border:2px dashed var(--green);
+      border-radius:12px;
+      padding:7px;
+      margin-bottom:8px;
+    }
+
+    .student-box .full{ grid-column:1 / -1; }
+
+    .line{
+      border-bottom:2px solid #111827;
+      height:23px;
+      font-size:12px;
+      font-weight:800;
+      display:flex;
+      align-items:flex-end;
+    }
+
+    .section{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius:12px;
+      padding:8px 9px;
+      margin:7px 0;
+      page-break-inside:avoid;
+      break-inside:avoid;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      margin:0 0 5px 0;
+      color:#111827;
+      font-size:16px;
+      line-height:1.15;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:999px;
+      background:var(--brown);
+      color:#fff;
+      font-size:10.5px;
+      font-weight:900;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+
+    .badge.green{ background:var(--green); color:#0b2a12; }
+    .badge.sky{ background:var(--sky); color:#0b2a3a; }
+    .badge.blue{ background:var(--blue); }
+    .badge.orange{ background:var(--orange); }
+    .badge.violet{ background:var(--violet); }
+    .badge.gold{ background:var(--yellow); color:#111; }
+    .badge.dark{ background:#111827; }
+    .badge.red{ background:var(--red); }
+
+    p{
+      margin:4px 0;
+      line-height:1.25;
+      font-size:12.8px;
+    }
+
+    .explain{
+      background:#e8f5e9;
+      border-left:5px solid var(--green);
+      padding:7px 8px;
+      border-radius:9px;
+      font-size:12.8px;
+      line-height:1.25;
+    }
+
+    .highlight{
+      color:var(--brown);
+      font-size:18px;
+      font-weight:1000;
+    }
+
+    .animal-grid{
+      display:grid;
+      grid-template-columns:repeat(5, 1fr);
+      gap:7px;
+      margin-top:7px;
+    }
+
+    .animal-card{
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius:12px;
+      text-align:center;
+      padding:7px 5px;
+      min-height:78px;
+      font-weight:900;
+      font-size:12.2px;
+    }
+
+    .emoji{
+      font-size:28px;
+      display:block;
+      margin-bottom:2px;
+    }
+
+    .word-bank{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin:6px 0;
+    }
+
+    .word{
+      border:2px solid #86efac;
+      background:#f0fdf4;
+      padding:5px 11px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12.5px;
+    }
+
+    .write-line{
+      height:25px;
+      border-bottom:2px solid #111827;
+      margin-top:3px;
+    }
+
+    .big-line{
+      height:34px;
+      border-bottom:2px solid #111827;
+      margin-top:5px;
+    }
+
+    .options{
+      display:grid;
+      gap:6px;
+      margin-top:6px;
+    }
+
+    .option{
+      border:2px solid #d1d5db;
+      border-radius:10px;
+      padding:7px 8px;
+      font-weight:800;
+      background:#f9fafb;
+      font-size:13px;
+    }
+
+    .match-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      margin-top:6px;
+    }
+
+    .match-item{
+      border:2px dashed #9ca3af;
+      border-radius:10px;
+      padding:7px 8px;
+      background:#f9fafb;
+      font-weight:900;
+      min-height:35px;
+      font-size:13px;
+    }
+
+    .sopa{
+      margin:7px auto;
+      border-collapse:collapse;
+      font-weight:900;
+      font-size:15px;
+      background:#fff;
+    }
+
+    .sopa td{
+      width:25px;
+      height:25px;
+      border:2px solid #111827;
+      background:#dff7ff;
+      text-align:center;
+      vertical-align:middle;
+    }
+
+    .clue-box{
+      background:#f8fafc;
+      border:2px dashed #94a3b8;
+      border-radius:10px;
+      padding:7px;
+      font-weight:800;
+      font-size:12.5px;
+      line-height:1.25;
+    }
+
+    .jumble{
+      font-size:18px;
+      font-weight:1000;
+      letter-spacing:2px;
+      padding:7px;
+      border-radius:10px;
+      background:#fff7ed;
+      border:2px solid #fed7aa;
+      display:inline-block;
+      margin:4px 0;
+    }
+
+    .sentence-box{
+      background:#eef2ff;
+      border:2px solid #c7d2fe;
+      border-radius:12px;
+      padding:8px;
+      font-weight:900;
+      margin:6px 0;
+    }
+
+    .shadow-box{
+      display:grid;
+      grid-template-columns:repeat(5, 1fr);
+      gap:8px;
+      margin-top:8px;
+    }
+
+    .shadow-card{
+      background:#faf5ff;
+      border:2px dashed #c4b5fd;
+      border-radius:12px;
+      text-align:center;
+      padding:7px 5px;
+      font-weight:900;
+      font-size:12px;
+    }
+
+    .shadow-emoji{
+      font-size:34px;
+      filter:brightness(0);
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .draw-box{
+      height:58mm;
+      border:2px dashed #9ca3af;
+      border-radius:12px;
+      background:#f9fafb;
+      margin-top:8px;
+    }
+
+    .orientation{
+      font-size:12.7px;
+      line-height:1.32;
+    }
+
+    .footer{
+      position:absolute;
+      left:10mm;
+      right:10mm;
+      bottom:5mm;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:10px;
+      font-weight:900;
+      color:#374151;
+      z-index:2;
+    }
+
+    .page-number{
+      width:26px;
+      height:26px;
+      border:2px dashed var(--brown);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--brown);
+      background:#fff;
+    }
+
+    @media print{
+      body{ background:#fff; }
+      .topbar{ display:none; }
+
+      .page{
+        width:210mm;
+        height:297mm;
+        margin:0;
+        padding:10mm 10mm 14mm 10mm;
+        box-shadow:none;
+        page-break-after:always;
+        break-after:page;
+      }
+
+      .page:last-child{
+        page-break-after:auto;
+        break-after:auto;
+      }
+
+      @page{
+        size:A4;
+        margin:0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <strong>🐾 Apostila Falange — Prueba 03 - 4 ETAPA </strong>
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+  </div>
+
+  <!-- PÁGINA 1 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Apostila Falange — Espanhol</div>
+        <h1>Prueba 03 4 ETAPA — Mis Amigos Animales</h1>
+        <p class="subtitle">Ensino Fundamental • AEE friendly • Sem internet</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <div class="student-box">
+        <div class="full line">Nome: </div>
+        <div class="line">Escola: </div>
+        <div class="line">Turma: </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">🐾 <span class="badge green">Explicação</span> Nossos amigos bichos!</h2>
+        <div class="explain">
+          <p>Hoje vamos aprender nomes de animais em espanhol e fazer atividades no papel.</p>
+          <p><b>Dica de ouro:</b> cachorro em espanhol é <span class="highlight">Perro</span>. O <b>RR</b> tem som forte.</p>
+          <p>Meta: reconhecer, associar, escrever e completar frases com nomes de animais.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">👂 <span class="badge blue">Atividade 1</span> Animais em espanhol</h2>
+        <p>Observe os animais, leia os nomes e copie quatro palavras.</p>
+        <div class="animal-grid">
+          <div class="animal-card"><span class="emoji">🐕</span>Perro<br><small>cachorro</small></div>
+          <div class="animal-card"><span class="emoji">🐈</span>Gato<br><small>gato</small></div>
+          <div class="animal-card"><span class="emoji">🐎</span>Caballo<br><small>cavalo</small></div>
+          <div class="animal-card"><span class="emoji">🐦</span>Pájaro<br><small>pássaro</small></div>
+          <div class="animal-card"><span class="emoji">🐄</span>Vaca<br><small>vaca</small></div>
+          <div class="animal-card"><span class="emoji">🐑</span>Oveja<br><small>ovelha</small></div>
+          <div class="animal-card"><span class="emoji">🐖</span>Cerdo<br><small>porco</small></div>
+          <div class="animal-card"><span class="emoji">🐇</span>Conejo<br><small>coelho</small></div>
+          <div class="animal-card"><span class="emoji">🦆</span>Pato<br><small>pato</small></div>
+          <div class="animal-card"><span class="emoji">🐟</span>Pez<br><small>peixe</small></div>
+        </div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">1</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 2 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Sombras</div>
+        <h1>Descubra o animal</h1>
+        <p class="subtitle">Atividade inteira em A4</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🕵️ <span class="badge violet">Atividade 2</span> Sombras dos animais</h2>
+        <p>Veja a sombra e escreva o nome do animal em espanhol.</p>
+        <div class="word-bank">
+          <span class="word">perro</span><span class="word">gato</span><span class="word">caballo</span><span class="word">pájaro</span><span class="word">vaca</span>
+          <span class="word">oveja</span><span class="word">cerdo</span><span class="word">conejo</span><span class="word">pato</span><span class="word">pez</span>
+        </div>
+        <div class="shadow-box">
+          <div class="shadow-card"><span class="shadow-emoji">🐎</span>1. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🐦</span>2. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🐕</span>3. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🐈</span>4. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🐄</span>5. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🐑</span>6. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🐖</span>7. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🐇</span>8. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🦆</span>9. __________</div>
+          <div class="shadow-card"><span class="shadow-emoji">🐟</span>10. __________</div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">2</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 3 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Associação</div>
+        <h1>Ligue corretamente</h1>
+        <p class="subtitle">Palavra e imagem</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🔗 <span class="badge gold">Atividade 3</span> Ligue palavra e animal</h2>
+        <p>Ligue cada palavra ao emoji correto.</p>
+        <div class="match-grid">
+          <div class="match-item">PERRO</div><div class="match-item">🐦 Pájaro</div>
+          <div class="match-item">GATO</div><div class="match-item">🐈 Gato</div>
+          <div class="match-item">CABALLO</div><div class="match-item">🐕 Perro</div>
+          <div class="match-item">PÁJARO</div><div class="match-item">🐎 Caballo</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🧩 <span class="badge green">Atividade 4</span> Complete os pares</h2>
+        <p>Complete com o nome em espanhol.</p>
+        <div class="match-grid">
+          <div class="match-item">🐄 → __________________</div><div class="match-item">ovelha = oveja</div>
+          <div class="match-item">🐖 → __________________</div><div class="match-item">pato = pato</div>
+          <div class="match-item">🐇 → __________________</div><div class="match-item">peixe = pez</div>
+          <div class="match-item">🐑 → __________________</div><div class="match-item">coelho = conejo</div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">3</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 4 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Sopa de letras</div>
+        <h1>Animales</h1>
+        <p class="subtitle">Encontre os animais</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🔎 <span class="badge sky">Atividade 5</span> Sopa de letras</h2>
+        <p>Encontre e circule os animais em espanhol: <b>PERRO, GATO, CABALLO, PAJARO, VACA, OVEJA, CERDO, CONEJO, PATO, PEZ</b>.</p>
+        <table class="sopa">
+          <tr><td>P</td><td>E</td><td>R</td><td>R</td><td>O</td><td>L</td><td>M</td><td>N</td><td>B</td><td>C</td><td>D</td><td>F</td></tr>
+          <tr><td>A</td><td>G</td><td>H</td><td>I</td><td>J</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td></tr>
+          <tr><td>B</td><td>A</td><td>C</td><td>A</td><td>B</td><td>A</td><td>L</td><td>L</td><td>O</td><td>V</td><td>W</td><td>X</td></tr>
+          <tr><td>C</td><td>T</td><td>P</td><td>Y</td><td>Z</td><td>V</td><td>A</td><td>C</td><td>A</td><td>B</td><td>C</td><td>D</td></tr>
+          <tr><td>D</td><td>O</td><td>E</td><td>A</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td></tr>
+          <tr><td>E</td><td>N</td><td>O</td><td>J</td><td>A</td><td>P</td><td>A</td><td>T</td><td>O</td><td>N</td><td>O</td><td>P</td></tr>
+          <tr><td>F</td><td>Q</td><td>V</td><td>R</td><td>A</td><td>R</td><td>S</td><td>T</td><td>U</td><td>P</td><td>V</td><td>W</td></tr>
+          <tr><td>C</td><td>O</td><td>N</td><td>E</td><td>J</td><td>O</td><td>Y</td><td>A</td><td>Z</td><td>E</td><td>A</td><td>B</td></tr>
+          <tr><td>G</td><td>C</td><td>E</td><td>R</td><td>D</td><td>O</td><td>C</td><td>D</td><td>T</td><td>Z</td><td>E</td><td>F</td></tr>
+          <tr><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>Z</td><td>R</td></tr>
+          <tr><td>P</td><td>A</td><td>J</td><td>A</td><td>R</td><td>O</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td></tr>
+          <tr><td>O</td><td>V</td><td>E</td><td>J</td><td>A</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td></tr>
+        </table>
+        <div class="clue-box">Dica: procure na horizontal, vertical e diagonal.</div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">4</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 5 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Escrita</div>
+        <h1>Ditado no papel</h1>
+        <p class="subtitle">Escreva os animais</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">✍️ <span class="badge blue">Atividade 6</span> Escreva pelos significados</h2>
+        <p>Escreva o animal em espanhol.</p>
+        <p><b>1.</b> cachorro = __________________________</p>
+        <p><b>2.</b> gato = ______________________________</p>
+        <p><b>3.</b> cavalo = ____________________________</p>
+        <p><b>4.</b> pássaro = ___________________________</p>
+        <p><b>5.</b> vaca = ______________________________</p>
+        <p><b>6.</b> ovelha = ____________________________</p>
+        <p><b>7.</b> porco = _____________________________</p>
+        <p><b>8.</b> coelho = ____________________________</p>
+        <p><b>9.</b> pato = ______________________________</p>
+        <p><b>10.</b> peixe = ____________________________</p>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">5</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 6 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Desembaralhar</div>
+        <h1>Animales</h1>
+        <p class="subtitle">Organize as letras</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🔤 <span class="badge orange">Atividade 7</span> Desembaralhe</h2>
+        <p><b>1.</b> <span class="jumble">ORREP</span> = _______________________</p>
+        <p><b>2.</b> <span class="jumble">OTAG</span> = ________________________</p>
+        <p><b>3.</b> <span class="jumble">OLLABAC</span> = ____________________</p>
+        <p><b>4.</b> <span class="jumble">ORAJAP</span> = _____________________</p>
+        <p><b>5.</b> <span class="jumble">ACAV</span> = ________________________</p>
+        <p><b>6.</b> <span class="jumble">AJEVO</span> = _______________________</p>
+        <p><b>7.</b> <span class="jumble">ODREC</span> = _______________________</p>
+        <p><b>8.</b> <span class="jumble">OJENOC</span> = ______________________</p>
+        <p><b>9.</b> <span class="jumble">OTAP</span> = ________________________</p>
+        <p><b>10.</b> <span class="jumble">ZEP</span> = _________________________</p>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">6</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 7 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Frases</div>
+        <h1>Complete e escreva</h1>
+        <p class="subtitle">Uso dos animais em frases</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🧩 <span class="badge dark">Atividade 8</span> Complete as frases</h2>
+        <div class="word-bank">
+          <span class="word">perro</span><span class="word">gato</span><span class="word">caballo</span><span class="word">pájaro</span>
+        </div>
+        <div class="sentence-box">1) Yo tengo un ____________________.</div>
+        <div class="sentence-box">2) El ____________________ corre.</div>
+        <div class="sentence-box">3) El ____________________ vuela.</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">❤️ <span class="badge red">Atividade 9</span> Frase de carinho</h2>
+        <p>Copie a frase:</p>
+        <div class="sentence-box">Yo cuido a los animales.</div>
+        <div class="big-line"></div>
+        <p>Agora escreva uma frase sua com um animal:</p>
+        <div class="big-line"></div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">7</span><span>Uso pedagógico</span></footer>
+  </section>
+
+  <!-- PÁGINA 8 -->
+  <section class="page">
+    <div class="content">
+      <header class="header">
+        <div class="kicker">Fechamento</div>
+        <h1>Desenho e orientação</h1>
+        <p class="subtitle">Finalização sem cortes</p>
+        <div class="bars"><span class="bar brown"></span><span class="bar green"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar violet"></span></div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">🐾 <span class="badge green">Atividade 10</span> Desenhe seu animal</h2>
+        <p>Desenhe um animal e escreva o nome dele em espanhol.</p>
+        <div class="draw-box"></div>
+        <p><b>Nome em espanhol:</b></p>
+        <div class="big-line"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">📌 <span class="badge violet">Orientação pedagógica</span></h2>
+        <div class="orientation">
+          <p>Esta apostila trabalha vocabulário de animais em espanhol, leitura, associação imagem-palavra, escrita guiada, atenção visual e formação de frases simples.</p>
+          <p>As atividades digitais da aula original foram adaptadas para uso impresso, sem necessidade de internet, áudio, celular ou computador.</p>
+          <p><b>Habilidades desenvolvidas:</b> ampliação de vocabulário, leitura inicial, escrita funcional, associação visual e cuidado com os animais.</p>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>Falange Educacional</span><span class="page-number">8</span><span>Uso pedagógico</span></footer>
+  </section>
+
+</body>
+</html>
